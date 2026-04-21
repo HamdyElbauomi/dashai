@@ -1,0 +1,247 @@
+// prisma/schema.prisma
+// Full database schema for DashAI SaaS platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── USERS ────────────────────────────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  datasets     Dataset[]
+  dashboards   Dashboard[]
+  chatSessions ChatSession[]
+  demandPlans  DemandPlan[]
+  alerts       Alert[]
+}
+
+// ─── DATASETS ─────────────────────────────────────────────────────────────────
+
+model Dataset {
+  id          String      @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  type        DatasetType // SALES, INVENTORY, CUSTOMERS, MARKETING, PRODUCTS, CUSTOM
+  fileName    String
+  fileSize    Int
+  rowCount    Int         @default(0)
+  columns     Json        // Array of { name, type, sample }
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rows         DatasetRow[]
+  dashboards   Dashboard[]
+  demandPlans  DemandPlan[]
+
+  @@index([userId])
+}
+
+model DatasetRow {
+  id        String   @id @default(cuid())
+  datasetId String
+  rowIndex  Int
+  data      Json     // Raw row key-value pairs
+  createdAt DateTime @default(now())
+
+  dataset Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  @@index([datasetId])
+  @@index([datasetId, rowIndex])
+}
+
+enum DatasetType {
+  SALES
+  INVENTORY
+  CUSTOMERS
+  MARKETING
+  PRODUCTS
+  CUSTOM
+}
+
+// ─── DASHBOARDS ───────────────────────────────────────────────────────────────
+
+model Dashboard {
+  id          String          @id @default(cuid())
+  userId      String
+  datasetId   String?
+  name        String
+  description String?
+  goal        String?
+  type        DashboardType
+  config      Json            // Full dashboard configuration (layout, filters, etc.)
+  isPublic    Boolean         @default(false)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  user    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dataset Dataset?  @relation(fields: [datasetId], references: [id])
+  widgets Widget[]
+
+  @@index([userId])
+}
+
+model Widget {
+  id          String     @id @default(cuid())
+  dashboardId String
+  type        WidgetType // KPI_CARD, BAR_CHART, LINE_CHART, PIE_CHART, TABLE, etc.
+  title       String
+  config      Json       // Chart config, data mappings, filters
+  position    Json       // { x, y, w, h }
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  dashboard Dashboard @relation(fields: [dashboardId], references: [id], onDelete: Cascade)
+
+  @@index([dashboardId])
+}
+
+enum DashboardType {
+  SALES
+  MARKETING
+  CUSTOMERS
+  INVENTORY
+  OPERATIONS
+  DEMAND_PLANNING
+  CUSTOM
+}
+
+enum WidgetType {
+  KPI_CARD
+  BAR_CHART
+  LINE_CHART
+  PIE_CHART
+  AREA_CHART
+  SCATTER_CHART
+  TABLE
+  HEATMAP
+  FUNNEL
+}
+
+// ─── CHAT ─────────────────────────────────────────────────────────────────────
+
+model ChatSession {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String   @default("New Chat")
+  context   Json?    // Business context from uploaded data
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages ChatMessage[]
+
+  @@index([userId])
+}
+
+model ChatMessage {
+  id        String      @id @default(cuid())
+  sessionId String
+  role      MessageRole // USER or ASSISTANT
+  content   String      @db.Text
+  metadata  Json?       // Suggested dashboards, KPIs, actions, etc.
+  createdAt DateTime    @default(now())
+
+  session ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+}
+
+// ─── DEMAND PLANNING ──────────────────────────────────────────────────────────
+
+model DemandPlan {
+  id        String   @id @default(cuid())
+  userId    String
+  datasetId String?
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dataset   Dataset?           @relation(fields: [datasetId], references: [id])
+  items     InventoryItem[]
+  alerts    Alert[]
+
+  @@index([userId])
+}
+
+model InventoryItem {
+  id             String      @id @default(cuid())
+  demandPlanId   String
+  productName    String
+  currentStock   Float
+  monthlySales   Float
+  leadTimeDays   Int
+  safetyStockPct Float       @default(15) // Percentage (e.g. 15 = 15%)
+  // Calculated fields (stored for fast queries)
+  dailySales     Float
+  demandLeadTime Float
+  safetyStock    Float
+  reorderPoint   Float
+  status         StockStatus
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  demandPlan DemandPlan @relation(fields: [demandPlanId], references: [id], onDelete: Cascade)
+
+  @@index([demandPlanId])
+  @@index([demandPlanId, status])
+}
+
+enum StockStatus {
+  SAFE
+  WARNING
+  CRITICAL
+}
+
+// ─── ALERTS ───────────────────────────────────────────────────────────────────
+
+model Alert {
+  id           String      @id @default(cuid())
+  userId       String
+  demandPlanId String?
+  type         AlertType
+  title        String
+  message      String
+  severity     AlertSeverity
+  isRead       Boolean     @default(false)
+  metadata     Json?
+  createdAt    DateTime    @default(now())
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  demandPlan DemandPlan? @relation(fields: [demandPlanId], references: [id])
+
+  @@index([userId, isRead])
+}
+
+enum AlertType {
+  STOCKOUT
+  LOW_STOCK
+  REORDER_NEEDED
+  DATA_IMPORTED
+  DASHBOARD_CREATED
+}
+
+enum AlertSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}

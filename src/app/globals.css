@@ -1,0 +1,207 @@
+/* src/app/globals.css */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 213 31% 91%;
+    --card: 222 47% 9%;
+    --card-foreground: 213 31% 91%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 217 33% 14%;
+    --secondary-foreground: 213 31% 91%;
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 50%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 213 31% 91%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+    --ring: 217 91% 60%;
+    --radius: 0.625rem;
+
+    /* Brand */
+    --brand-blue: #3b82f6;
+    --brand-blue-dim: rgba(59, 130, 246, 0.12);
+    --brand-green: #22c55e;
+    --brand-green-dim: rgba(34, 197, 94, 0.12);
+    --brand-amber: #f59e0b;
+    --brand-amber-dim: rgba(245, 158, 11, 0.12);
+    --brand-red: #ef4444;
+    --brand-red-dim: rgba(239, 68, 68, 0.12);
+    --brand-purple: #8b5cf6;
+    --brand-purple-dim: rgba(139, 92, 246, 0.12);
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+}
+
+@layer components {
+  /* ── Layout shells ── */
+  .app-shell {
+    @apply flex h-screen w-screen overflow-hidden bg-background;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    @apply flex flex-col w-56 min-w-56 h-full bg-[#080e1a] border-r border-border overflow-y-auto;
+  }
+  .sidebar-item {
+    @apply flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-muted-foreground
+           transition-all duration-150 cursor-pointer w-full text-left
+           hover:bg-secondary hover:text-foreground;
+  }
+  .sidebar-item.active {
+    @apply bg-[rgba(59,130,246,0.15)] text-blue-400 border border-[rgba(59,130,246,0.3)];
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-card border border-border rounded-xl p-5;
+  }
+  .card-sm {
+    @apply bg-card border border-border rounded-lg p-4;
+  }
+
+  /* ── KPI cards ── */
+  .kpi-card {
+    @apply bg-secondary border border-border rounded-lg p-4;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500
+           text-white text-sm font-medium transition-colors duration-150 cursor-pointer
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary hover:bg-accent
+           text-foreground border border-border text-sm font-medium transition-colors duration-150 cursor-pointer;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-secondary
+           text-muted-foreground hover:text-foreground text-sm transition-colors duration-150 cursor-pointer;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500
+           text-white text-sm font-medium transition-colors;
+  }
+
+  /* ── Inputs ── */
+  .input {
+    @apply w-full bg-secondary border border-border rounded-lg px-3 py-2 text-sm text-foreground
+           placeholder:text-muted-foreground focus:outline-none focus:border-blue-500 transition-colors;
+  }
+  .label {
+    @apply text-xs text-muted-foreground font-medium mb-1 block;
+  }
+
+  /* ── Status pills ── */
+  .pill-critical {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold
+           bg-[rgba(239,68,68,0.12)] text-red-400 border border-[rgba(239,68,68,0.25)];
+  }
+  .pill-warning {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold
+           bg-[rgba(245,158,11,0.12)] text-amber-400 border border-[rgba(245,158,11,0.25)];
+  }
+  .pill-safe {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold
+           bg-[rgba(34,197,94,0.12)] text-green-400 border border-[rgba(34,197,94,0.25)];
+  }
+
+  /* ── Table ── */
+  .data-table {
+    @apply w-full text-sm border-collapse;
+  }
+  .data-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider
+           bg-secondary border-b border-border;
+  }
+  .data-table td {
+    @apply px-4 py-3 border-b border-border text-foreground;
+  }
+  .data-table tr:last-child td {
+    @apply border-b-0;
+  }
+  .data-table tbody tr:hover td {
+    @apply bg-secondary/50;
+  }
+
+  /* ── Chat ── */
+  .chat-bubble-ai {
+    @apply bg-secondary border border-border rounded-xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed;
+  }
+  .chat-bubble-user {
+    @apply bg-[rgba(59,130,246,0.15)] border border-[rgba(59,130,246,0.25)] rounded-xl rounded-tr-sm px-4 py-3 text-sm leading-relaxed;
+  }
+
+  /* ── Upload zone ── */
+  .upload-zone {
+    @apply border-2 border-dashed border-border rounded-xl p-10 text-center cursor-pointer
+           transition-all duration-200 hover:border-blue-500 hover:bg-[rgba(59,130,246,0.05)];
+  }
+  .upload-zone.drag-over {
+    @apply border-blue-500 bg-[rgba(59,130,246,0.08)];
+  }
+
+  /* ── Alert banner ── */
+  .alert-critical {
+    @apply flex items-start gap-3 p-4 rounded-lg bg-[rgba(239,68,68,0.08)] border border-[rgba(239,68,68,0.3)] text-sm;
+  }
+  .alert-warning {
+    @apply flex items-start gap-3 p-4 rounded-lg bg-[rgba(245,158,11,0.08)] border border-[rgba(245,158,11,0.3)] text-sm;
+  }
+  .alert-info {
+    @apply flex items-start gap-3 p-4 rounded-lg bg-[rgba(59,130,246,0.08)] border border-[rgba(59,130,246,0.3)] text-sm;
+  }
+
+  /* ── Section header ── */
+  .section-header {
+    @apply flex items-center justify-between mb-5;
+  }
+  .section-title {
+    @apply text-lg font-semibold text-foreground;
+  }
+  .section-sub {
+    @apply text-xs text-muted-foreground mt-0.5;
+  }
+
+  /* ── Animations ── */
+  .animate-fade-in {
+    animation: fadeIn 0.25s ease-out;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

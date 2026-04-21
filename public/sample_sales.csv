@@ -1,0 +1,27 @@
+date,product_name,category,revenue,units_sold,region,sales_rep
+2024-01-05,Laptop Stand Pro,Accessories,4500,30,North,Alice
+2024-01-08,USB-C Hub 7-Port,Accessories,3600,36,South,Bob
+2024-01-10,Monitor 27" 4K,Displays,12000,8,East,Alice
+2024-01-12,Wireless Keyboard X,Peripherals,2700,18,West,Carol
+2024-01-15,Ergonomic Mouse,Peripherals,1800,24,North,Bob
+2024-01-18,Webcam 1080p Pro,Video,3200,16,South,Alice
+2024-01-20,Docking Station,Accessories,8500,10,East,Carol
+2024-01-22,Laptop Stand Pro,Accessories,5250,35,West,Bob
+2024-01-25,USB-C Hub 7-Port,Accessories,4000,40,North,Alice
+2024-01-28,Monitor 27" 4K,Displays,15000,10,South,Carol
+2024-02-01,Wireless Keyboard X,Peripherals,3150,21,East,Bob
+2024-02-05,Ergonomic Mouse,Peripherals,2250,30,West,Alice
+2024-02-08,Laptop Stand Pro,Accessories,6000,40,North,Carol
+2024-02-12,Docking Station,Accessories,9350,11,South,Bob
+2024-02-15,Webcam 1080p Pro,Video,4800,24,East,Alice
+2024-02-18,USB-C Hub 7-Port,Accessories,4500,45,West,Carol
+2024-02-22,Monitor 27" 4K,Displays,13500,9,North,Bob
+2024-02-25,Wireless Keyboard X,Peripherals,4200,28,South,Alice
+2024-03-01,Ergonomic Mouse,Peripherals,2700,36,East,Carol
+2024-03-05,Laptop Stand Pro,Accessories,7500,50,West,Bob
+2024-03-08,USB-C Hub 7-Port,Accessories,5200,52,North,Alice
+2024-03-12,Docking Station,Accessories,10200,12,South,Carol
+2024-03-15,Monitor 27" 4K,Displays,16500,11,East,Bob
+2024-03-18,Webcam 1080p Pro,Video,5600,28,West,Alice
+2024-03-22,Wireless Keyboard X,Peripherals,4800,32,North,Carol
+2024-03-25,Ergonomic Mouse,Peripherals,3150,42,South,Bob

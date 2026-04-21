@@ -1,0 +1,16 @@
+customer_id,name,email,plan,monthly_revenue,signup_date,last_active,churn_risk,nps_score,country
+C001,Acme Corp,billing@acme.com,Enterprise,2500,2022-03-15,2024-03-28,Low,9,USA
+C002,Globex Inc,finance@globex.com,Pro,450,2022-07-20,2024-03-25,Low,8,Canada
+C003,Initech LLC,admin@initech.com,Starter,99,2023-01-10,2024-02-14,High,4,USA
+C004,Umbrella Ltd,accounts@umbrella.com,Pro,450,2023-03-22,2024-03-30,Low,7,UK
+C005,Massive Dynamic,pay@massive.com,Enterprise,2500,2021-11-05,2024-03-27,Low,10,USA
+C006,Soylent Corp,billing@soylent.com,Starter,99,2023-08-14,2024-01-20,High,3,Australia
+C007,Cyberdyne Sys,finance@cyberdyne.com,Pro,450,2022-12-01,2024-03-15,Medium,6,USA
+C008,Vandelay Ind,admin@vandelay.com,Starter,99,2023-09-30,2024-03-29,Low,8,Germany
+C009,Prestige WW,billing@prestige.com,Enterprise,2500,2022-05-18,2024-03-28,Low,9,France
+C010,Dunder Miff,accounts@dunder.com,Pro,450,2023-02-14,2024-02-28,High,4,USA
+C011,Sterling Cooper,pay@sterling.com,Enterprise,2500,2021-08-22,2024-03-31,Low,10,USA
+C012,Pied Piper,billing@piedpiper.com,Pro,450,2023-11-05,2024-03-20,Low,7,USA
+C013,Hooli Corp,finance@hooli.com,Starter,99,2023-12-15,2024-01-08,High,2,USA
+C014,Bluth Company,admin@bluth.com,Pro,450,2022-04-10,2024-03-25,Low,8,USA
+C015,Waystar Royco,billing@waystar.com,Enterprise,2500,2021-06-30,2024-03-30,Low,9,UK
